@@ -73,6 +73,31 @@ cmake --build build --target fairino -j"$(nproc)"   # -> fairino-cpp-sdk/libfair
 The Python SDK's `Robot.c` is the Cython-generated source for the Python module, and does not correspond to this
 library.
 
+### Checking the build
+
+Compare the aarch64 build with upstream's x86_64 build. Run the metadata commands on both `aarch64/$lib` and `$lib`:
+
+```bash
+cd fairino_hardware_vX_Y_Z/libfairino/lib && lib=libfairino.so.2.A.B
+file -b aarch64/$lib                                           # type, architecture, build ID, debug info
+objdump -p aarch64/$lib | grep -E 'SONAME|NEEDED'              # SONAME must be libfairino.so.2
+readelf -p .comment aarch64/$lib                               # compiler
+for v in GLIBC GLIBCXX CXXABI; do                              # minimum runtime, must be available on the target
+  objdump -T aarch64/$lib | grep -oE "${v}_[0-9.]+" | sort -uV | tail -1
+done
+nm -DC --defined-only aarch64/$lib | grep -c ' T FRRobot::'    # number of exported FRRobot methods
+```
+
+Both builds must export the same `FRRobot` API, and the aarch64 build must export every method declared in `robot.h`.
+Both commands print nothing on success (`cut` drops `nm`'s address column, which differs between builds):
+
+```bash
+diff <(nm -DC --defined-only $lib | grep ' T FRRobot::' | cut -d' ' -f3- | sort -u) \
+     <(nm -DC --defined-only aarch64/$lib | grep ' T FRRobot::' | cut -d' ' -f3- | sort -u)
+comm -23 <(grep -oE '^\s*errno_t\s+\w+\(' ../include/robot.h | grep -oE '\w+\($' | tr -d '(' | sort -u) \
+         <(nm -DC --defined-only aarch64/$lib | grep -oE ' T FRRobot::\w+' | cut -d: -f3 | sort -u)
+```
+
 
 ## dev changes
 
