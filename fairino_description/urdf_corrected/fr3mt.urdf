@@ -45,7 +45,7 @@
     </collision>
   </link>
   <link
-    name="shoulder_Link">
+    name="shoulder_link">
     <inertial>
       <origin
         xyz="-1.7189E-07 -0.0044494 0.13907"
@@ -93,7 +93,7 @@
     <parent
       link="base_link" />
     <child
-      link="shoulder_Link" />
+      link="shoulder_link" />
     <axis
       xyz="0 0 1" />
     <limit
@@ -114,7 +114,7 @@
       k_velocity="0" />
   </joint>
   <link
-    name="upperarm_Link">
+    name="upperarm_link">
     <inertial>
       <origin
         xyz="-0.13999 1.3167E-06 0.11244"
@@ -160,9 +160,9 @@
       xyz="0 0 0.14"
       rpy="1.5708 0 0" />
     <parent
-      link="shoulder_Link" />
+      link="shoulder_link" />
     <child
-      link="upperarm_Link" />
+      link="upperarm_link" />
     <axis
       xyz="0 0 1" />
     <limit
@@ -183,7 +183,7 @@
       k_velocity="0" />
   </joint>
   <link
-    name="forearm_Link">
+    name="forearm_link">
     <inertial>
       <origin
         xyz="-0.12848 3.4608E-07 0.0060745"
@@ -229,9 +229,9 @@
       xyz="-0.28 0 3.3292E-05"
       rpy="0 0 0" />
     <parent
-      link="upperarm_Link" />
+      link="upperarm_link" />
     <child
-      link="forearm_Link" />
+      link="forearm_link" />
     <axis
       xyz="0 0 1" />
     <limit
@@ -252,7 +252,7 @@
       k_velocity="0" />
   </joint>
   <link
-    name="wrist1_Link">
+    name="wrist1_link">
     <inertial>
       <origin
         xyz="1.2181E-05 -0.0014491 0.097998"
@@ -298,9 +298,9 @@
       xyz="-0.24 0 2.7002E-05"
       rpy="0 0 0" />
     <parent
-      link="forearm_Link" />
+      link="forearm_link" />
     <child
-      link="wrist1_Link" />
+      link="wrist1_link" />
     <axis
       xyz="0 0 1" />
     <limit
@@ -321,7 +321,7 @@
       k_velocity="0" />
   </joint>
   <link
-    name="wrist2_Link">
+    name="wrist2_link">
     <inertial>
       <origin
         xyz="-2.3064E-07 0.0014482 0.097997"
@@ -367,9 +367,9 @@
       xyz="1.1476E-05 0 0.102"
       rpy="1.5708 0 0" />
     <parent
-      link="wrist1_Link" />
+      link="wrist1_link" />
     <child
-      link="wrist2_Link" />
+      link="wrist2_link" />
     <axis
       xyz="0 0 1" />
     <limit
@@ -390,7 +390,7 @@
       k_velocity="0" />
   </joint>
   <link
-    name="wrist3_Link">
+    name="wrist3_link">
     <inertial>
       <origin
         xyz="-2.6225E-05 -4.8511E-05 -0.02336"
@@ -436,9 +436,9 @@
       xyz="1.1255E-05 0.1 0.102"
       rpy="-1.5708 0 0" />
     <parent
-      link="wrist2_Link" />
+      link="wrist2_link" />
     <child
-      link="wrist3_Link" />
+      link="wrist3_link" />
     <axis
       xyz="0 0 1" />
     <limit

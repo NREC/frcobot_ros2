@@ -114,7 +114,7 @@
       k_velocity="10" />
   </joint>
   <link
-    name="uppperarm_link">
+    name="upperarm_link">
     <inertial>
       <origin
         xyz="-0.25927 0.00005 0.1987"
@@ -162,7 +162,7 @@
     <parent
       link="shoulder_link" />
     <child
-      link="uppperarm_link" />
+      link="upperarm_link" />
     <axis
       xyz="0 0 1" />
     <limit
@@ -229,7 +229,7 @@
       xyz="-0.7 0 0"
       rpy="0 0 0" />
     <parent
-      link="uppperarm_link" />
+      link="upperarm_link" />
     <child
       link="forearm_link" />
     <axis
