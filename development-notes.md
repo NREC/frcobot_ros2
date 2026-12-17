@@ -105,10 +105,10 @@ comm -23 <(grep -oE '^\s*errno_t\s+\w+\(' ../include/robot.h | grep -oE '\w+\($'
   packages.
 - aarch64 SDK in the selected package (`libfairino/lib/aarch64/`), chosen in its `CMakeLists.txt` by
   `CMAKE_SYSTEM_PROCESSOR`.
-- URDF tag fixes: `<origins>` in `fairino5_v6.urdf`, and `soft_upper`/`soft_lower` in the commented-out `tool` joint of
-  `FR3WML.urdf` and `FR3WMS.urdf`.
-- URDF inertials (all but `fairino3_mt_v6.urdf`): The `<inertial>` origins are expressed in the link frames, instead of
-  the child-joint frames (as in upstream).
+- `fairino_description/urdf/` is identical to `main`. Corrected copies are in `fairino_description/urdf_corrected/`:
+  `<inertial>` origins in the link frames (upstream uses the child-joint frames), `*_link` link names, the `<origins>`
+  tag in `fairino5_v6`, and `safety_controller` soft limits equal to the hard limits in `fairino10_v6`, `fairino16_v6`
+  and `fairino20_v6`.
 - This file.
 
 
@@ -123,3 +123,7 @@ comm -23 <(grep -oE '^\s*errno_t\s+\w+\(' ../include/robot.h | grep -oE '\w+\($'
 ## To do
 
 - [ ] Delete `hotfix/support-aarch64` once `dev` has been tested with downstream.
+- [ ] Make the `safety_controller` gains (`k_position`, `k_velocity`) consistent in `urdf_corrected/`: 15/10 in most
+  URDFs, 100/40 in `fairino10_v6`/`fairino16_v6`/`fairino20_v6`, the effort/velocity limits in `fr3c`/`fr5c`, 0/0 in
+  `fr3mt`, and none in `FR5WML`. Note: This is not an issue for position control since MoveIt and the position
+  controllers do not use them.
